@@ -17,7 +17,7 @@ Template for Reboot Studio casual-puzzle prototypes (2D, or 3D with a Three.js
 
 Ask Claude to publish it ("publish this prototype"). Claude uses the
 `reboot-hub` plugin: it builds the game and puts it on protos.reboot.gs through
-Reboot Hub, then gives you the link (`https://protos.reboot.gs/<Name>`). To
+Reboot Hub, then gives you the link (`https://protos.reboot.gs/p/<Name>`). To
 change it later, say "update <Name>". There is nothing to set up: no GitHub
 repo, no secrets, no keys. Nothing is published until you ask.
 
@@ -28,8 +28,9 @@ There is nothing to set up. Shared levels are stored by the studio server's
 password as the prototypes — no keys, no accounts, nothing in `.env`. Deployed
 at `https://protos.reboot.gs/<Name>/`, the game reaches it on its own origin.
 
-Under `npm run dev`, `vite.config.ts` proxies `/_hub` to protos.reboot.gs and
-the browser asks for the team password the first time the Server tab loads.
+Under `npm run dev`, `vite.config.ts` proxies `/_hub` to protos.reboot.gs, but
+the team sign-in does not work through it, so test shared levels on the
+published build.
 
 **Share links carry a snapshot.** A public share link (`/s/…`) has no password,
 so it can't reach the API. The build writes `hub.json` naming the namespace, and
