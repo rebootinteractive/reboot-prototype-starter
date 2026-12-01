@@ -13,6 +13,14 @@ Template for Reboot Studio casual-puzzle prototypes (2D, or 3D with a Three.js
 4. Replace `composition.html` with the locked stage for this prototype.
 5. Update `prototype.json`.
 
+## Publishing
+
+Ask Claude to publish it ("publish this prototype"). Claude uses the
+`reboot-hub` plugin: it builds the game and puts it on protos.reboot.gs through
+Reboot Hub, then gives you the link (`https://protos.reboot.gs/<Name>`). To
+change it later, say "update <Name>". There is nothing to set up: no GitHub
+repo, no secrets, no keys. Nothing is published until you ask.
+
 ## Live levels — already connected
 
 There is nothing to set up. Shared levels are stored by the studio server's
@@ -55,7 +63,7 @@ rather than duplicates. **Publish** is the deliberate step that shares a level.
 
 **Repo is a real filesystem tab, dev-server only.** A browser cannot write to
 disk, so it talks to `plugins/repoLevels.ts`, a Vite middleware marked
-`apply: 'serve'`. The deployed build has no server, so the tab is absent there —
+`apply: 'serve'`. The published build has no server, so the tab is absent there —
 enforced by architecture, not a flag. What it writes are ordinary files: git
 tracks them, and a designer commits, diffs and reverts them as usual. Filenames
 follow the level name so diffs read well; a rename moves the file, collisions
@@ -73,8 +81,8 @@ the server keeps no backup — keep anything precious in the Repo tab too.
 once. It says how many are new and names the ones it would overwrite before it
 starts, since those are a colleague's published copies.
 
-**Nothing ships in the bundle.** A freshly deployed prototype shows only what
-has been published, so publish your baseline levels as part of first deploy.
+**Nothing ships in the bundle.** A freshly published prototype shows only what
+has been published, so publish your baseline levels as part of the first publish.
 
 ## Level format version
 
